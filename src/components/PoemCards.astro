@@ -1,4 +1,5 @@
 ---
+import Thumb from "@/components/Thumb.astro";
 import { isoDate, type Post, postUrl } from "@/lib/content";
 import { openingLines } from "@/lib/kinds.mjs";
 
@@ -17,6 +18,7 @@ const says = ({ data }: Post) =>
 	{
 		poems.map((poem) => (
 			<li>
+				<Thumb post={poem} width={210} height={120} />
 				<a class="block-title" href={postUrl(poem)}>
 					{poem.data.title}
 				</a>

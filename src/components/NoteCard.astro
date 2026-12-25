@@ -16,7 +16,7 @@ const { title, date, confidence } = note.data;
 <li class="note-card">
 	{title && <a class="block-title" href={noteUrl(note)}>{title}</a>}
 	<NoteSource note={note} />
-	<p>{excerpt(note.body, 220)}</p>
+	<p>{excerpt(note.body, 180)}</p>
 	<p class="meta">
 		<a href={noteUrl(note)}><time datetime={isoDate(date)}>{isoDate(date)}</time></a>
 		<Confidence level={confidence} />

@@ -1,0 +1,7 @@
+/* A shelf of books: no dates, so one column */
+.row.book {
+	grid-template-columns: minmax(0, 1fr);
+}
+.stars {
+	letter-spacing: 0.1em;
+}

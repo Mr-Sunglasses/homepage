@@ -3,6 +3,7 @@ title: It isn't yours if it isn't on your machine, ft. my self-hosted blog!
 date: 2024-11-06
 description: "A Guide to Self-Hosting your own blog on your own machine."
 image: "./assets/images/selfhosted_blog_stallman.png"
+imageAlt: "Comic-style portrait of Richard Stallman, long hair and beard, in front of a yellow sunburst"
 tags: [selfhosting, linux, raspberrypi]
 kind: article
 ---

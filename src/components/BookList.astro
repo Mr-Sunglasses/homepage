@@ -1,5 +1,6 @@
 ---
 import { type Book, bookUrl } from "@/lib/content";
+import "@/styles/books.css";
 
 // One shelf on /books/: title, author, and rating if read.
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { title, books } = Astro.props;
-const stars = (n?: number) => (n ? "★".repeat(n) + "☆".repeat(5 - n) : "");
+const stars = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
 ---
 
 <section>
@@ -16,14 +17,16 @@ const stars = (n?: number) => (n ? "★".repeat(n) + "☆".repeat(5 - n) : "");
 	<ul class="rows">
 		{
 			books.map((book) => (
-				<li class="row">
-					<span class="meta stars" aria-label={book.data.rating ? `${book.data.rating} out of 5` : undefined}>
-						{stars(book.data.rating)}
-					</span>
+				<li class="row book">
 					<div class="row-body">
 						<span class="row-title">
 							<a href={bookUrl(book)}>{book.data.title}</a>
 							<span class="detail">{book.data.author}</span>
+							{book.data.rating && (
+								<span class="meta stars" role="img" aria-label={`${book.data.rating} out of 5`}>
+									{stars(book.data.rating)}
+								</span>
+							)}
 							{book.isDraft && <span class="draft-mark">draft</span>}
 						</span>
 					</div>

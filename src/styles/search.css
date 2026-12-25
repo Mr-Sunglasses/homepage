@@ -1,0 +1,11 @@
+/* Search (Pagefind UI) in the site's colours */
+#search {
+	--pagefind-ui-scale: 0.9;
+	--pagefind-ui-primary: var(--link);
+	--pagefind-ui-text: var(--fg);
+	--pagefind-ui-background: var(--bg);
+	--pagefind-ui-border: var(--line);
+	--pagefind-ui-tag: var(--soft);
+	--pagefind-ui-font: var(--sans);
+	--pagefind-ui-border-radius: 4px;
+}

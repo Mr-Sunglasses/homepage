@@ -1,0 +1,28 @@
+/* A post's own cover: whole, never enlarged, never filling the screen */
+.cover {
+	display: block;
+	width: auto;
+	max-height: 26rem;
+	margin: 0 auto 1.5rem;
+	border-radius: 4px;
+	background: #fff;
+}
+.contents {
+	margin: 0 0 1.5rem;
+	padding: 0.5rem 1rem;
+	background: var(--soft);
+	border-radius: 4px;
+}
+.contents summary {
+	cursor: pointer;
+	font-weight: 700;
+	color: var(--heading);
+}
+.contents ul {
+	list-style: none;
+	margin: 0.4rem 0;
+	padding: 0;
+}
+.contents .depth-3 {
+	padding-left: 1.25rem;
+}

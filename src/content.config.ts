@@ -26,7 +26,7 @@ const posts = (base: string) =>
 				kind: z.enum(["article", "poem", "thought"]).default("article"),
 				tags: z.array(z.string()).default([]),
 				image: image().optional(),
-				// What the cover shows, for when it's the share image.
+				// What the cover shows: it's on the post, in lists and in link previews.
 				imageAlt: z.string().min(1).optional(),
 				confidence,
 				fediverse: z.url().optional(),

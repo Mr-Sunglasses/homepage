@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import type { Post } from "@/lib/content";
+
+// A post's cover, cropped small for lists. `width` is how wide it's drawn;
+// the crop keeps the most interesting part of the picture.
+interface Props {
+	post: Post;
+	width: number;
+	height: number;
+}
+
+const { post, width, height } = Astro.props;
+const { title, image, imageAlt } = post.data;
+---
+
+{
+	image && (
+		<Image
+			class="thumb"
+			src={image}
+			alt={imageAlt ?? `Cover image of “${title}”`}
+			width={width * 2}
+			height={height * 2}
+			fit="cover"
+			position="attention"
+			layout="none"
+		/>
+	)
+}

@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import Row from "@/components/Row.astro";
 import Base from "@/layouts/Base.astro";
 import { getAllItems, type Item, isoMonth, monthName } from "@/lib/content";
+import "@/styles/pager.css";
 
 export const getStaticPaths = (async () => {
 	const items = await getAllItems();

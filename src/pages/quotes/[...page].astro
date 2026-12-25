@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import Pager from "@/components/Pager.astro";
 import Base from "@/layouts/Base.astro";
 import { getAllItems, getQuotes, type Quote, tagSlug } from "@/lib/content";
+import "@/styles/quotes.css";
 
 // /quotes/, /quotes/2/, … newest first. Each quote has an anchor to link to.
 export const getStaticPaths = (async ({ paginate }) =>

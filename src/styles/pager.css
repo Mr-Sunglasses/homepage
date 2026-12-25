@@ -1,0 +1,15 @@
+/* Older and newer pages of a list */
+.pager a {
+	white-space: nowrap;
+}
+.pager {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	margin-top: 2rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--line);
+	font-family: var(--sans);
+	font-size: 0.9rem;
+}

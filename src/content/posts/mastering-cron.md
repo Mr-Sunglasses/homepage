@@ -3,6 +3,7 @@ title: Mastering Cron
 date: 2024-03-13
 description: "A class to learn how to use cron in Linux."
 image: "./assets/images/cron_blog.png"
+imageAlt: "The word Automation above icons for technology, process, innovation, digital, reliability, productivity and improvement"
 tags: [cron, linux, self_reference]
 kind: article
 ---

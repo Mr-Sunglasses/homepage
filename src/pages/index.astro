@@ -8,6 +8,7 @@ import LinkCard from "@/components/LinkCard.astro";
 import NoteCard from "@/components/NoteCard.astro";
 import PoemCards from "@/components/PoemCards.astro";
 import PostLead from "@/components/PostLead.astro";
+import PostList from "@/components/PostList.astro";
 import Section from "@/components/Section.astro";
 import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
@@ -22,7 +23,6 @@ import {
 	getTrips,
 	isoDate,
 	positionUrl,
-	postItem,
 	tilItem,
 	topicUrl,
 	tripItem,
@@ -140,14 +140,9 @@ const hub = await hubSections(
 
 	{
 		writing.length > 0 && (
-			<Section
-				title="Writing"
-				href="/writing/"
-				more="all writing"
-				kind="article"
-				items={writing.slice(1, LATEST).map(postItem)}
-			>
-				<PostLead slot="lead" post={writing[0]} />
+			<Section title="Writing" href="/writing/" more="all writing" kind="article">
+				<PostLead post={writing[0]} />
+				<PostList posts={writing.slice(1, LATEST)} />
 			</Section>
 		)
 	}

@@ -4,6 +4,7 @@ date: 2024-05-06
 description: "Explained why I don't use most of the social media platforms and you should too."
 tags: [social-media, privacy, freedom, society]
 image: "./assets/images/social_media_control.png"
+imageAlt: "Illustration: a green shadow figure pulls puppet strings tied to a person looking at their phone"
 kind: article
 ---
 > Information is power. But like all power, there are those who want to keep it for themselves. - Aaron Swartz

@@ -9,6 +9,7 @@ tags:
   - self-hosting
   - internet-freedom
 image: ./assets/images/freedom.jpg
+imageAlt: "A boxer seen from behind, arms spread wide, facing a lit building with a band and crowd below"
 ---
 
 I don't speak a lot about politics and governments, but this time I'm tired of seeing how foolish the governments around the world have become. Instead of accepting their own mistakes and fixing what's wrong, they never miss a chance to take a shitty, foolish step to cover up their mistakes and blame it on someone else.

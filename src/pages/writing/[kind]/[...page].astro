@@ -3,16 +3,16 @@ import type { GetStaticPaths } from "astro";
 import KindFilter from "@/components/KindFilter.astro";
 import Pager from "@/components/Pager.astro";
 import PoemCards from "@/components/PoemCards.astro";
-import YearList from "@/components/YearList.astro";
+import PostList from "@/components/PostList.astro";
 import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
 import {
 	getPosts,
+	groupByYear,
 	type Kind,
 	kinds,
 	PAGE_SIZE,
 	type Post,
-	postItem,
 } from "@/lib/content";
 
 // /writing/articles/, /writing/articles/2/, … newest first.
@@ -55,7 +55,12 @@ const title =
 		kind === "poem" ? (
 			<PoemCards poems={page.data as Post[]} />
 		) : (
-			<YearList items={(page.data as Post[]).map(postItem)} />
+			groupByYear(page.data as Post[], (post) => post.data.date).map(([year, posts]) => (
+				<section>
+					<h2 class="year" id={`y${year}`}>{year}</h2>
+					<PostList posts={posts} describe />
+				</section>
+			))
 		)
 	}
 	<Pager page={page} />

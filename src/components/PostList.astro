@@ -1,0 +1,33 @@
+---
+import Thumb from "@/components/Thumb.astro";
+import { isoDate, type Post, postUrl, readingMinutes } from "@/lib/content";
+
+// Articles as a list: a small cover, the title, and optionally what each
+// is about.
+interface Props {
+	posts: Post[];
+	describe?: boolean;
+}
+
+const { posts, describe = false } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		posts.map((post) => (
+			<li>
+				<Thumb post={post} width={112} height={70} />
+				<div>
+					<a class="block-title" href={postUrl(post)}>
+						{post.data.title}
+					</a>
+					{post.isDraft && <span class="draft-mark">draft</span>}
+					{describe && post.data.description && <p>{post.data.description}</p>}
+					<p class="meta">
+						<time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time> · {readingMinutes(post.body)} min read
+					</p>
+				</div>
+			</li>
+		))
+	}
+</ul>

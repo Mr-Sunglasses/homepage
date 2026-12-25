@@ -1,0 +1,17 @@
+/* Glossary */
+.glossary dt {
+	font-family: var(--sans);
+	font-weight: 700;
+	margin-top: 1rem;
+}
+.glossary dt a,
+.glossary dt a:visited {
+	color: var(--fg);
+	text-decoration: none;
+}
+.glossary dd {
+	margin: 0.2rem 0 0 1rem;
+}
+.glossary dd p {
+	margin: 0.2rem 0;
+}

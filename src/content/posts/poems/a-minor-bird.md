@@ -3,6 +3,7 @@ title: A Minor Bird
 date: 2026-06-23
 description: 'A Minor Bird, poem by Robert Frost'
 image: './assets/images/minor-bird.jpg'
+imageAlt: "Three small birds on a branch of orange flowers, one with its wings raised"
 tags: ['poems', 'robert frost']
 kind: poem
 ---

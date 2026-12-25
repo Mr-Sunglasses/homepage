@@ -5,6 +5,8 @@ import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
 import { getTrips, isoDate, photoUrl, tripSlug, tripUrl } from "@/lib/content";
 import { largestWidth, photoFile, widthUpTo } from "@/lib/photos";
+import "@/styles/travel.css";
+import "@/styles/pager.css";
 
 // One page per photo: the "lightbox", but as a plain page with its own
 // address, caption and older/newer links. No JavaScript.

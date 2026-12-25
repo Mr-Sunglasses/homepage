@@ -23,7 +23,6 @@ const { title, href, more, items, empty, kind } = Astro.props;
 		<h2><a href={href}>{title}</a></h2>
 		<a href={href}>{more} →</a>
 	</div>
-	<slot name="lead" />
 	{
 		items &&
 			(items.length > 0 ? (

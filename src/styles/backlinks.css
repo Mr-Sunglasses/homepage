@@ -1,0 +1,15 @@
+/* "Mentioned in" */
+.backlinks {
+	margin-top: 2.5rem;
+	padding: 0.75rem 1rem;
+	background: var(--soft);
+	border-radius: 4px;
+}
+.backlinks h2 {
+	font-size: 0.95rem;
+	margin: 0 0 0.4rem;
+}
+.backlinks ul {
+	margin: 0;
+	padding-left: 1.1rem;
+}

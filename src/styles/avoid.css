@@ -1,0 +1,6 @@
+/* Things I avoid */
+.avoid-name {
+	text-decoration: line-through;
+	text-decoration-thickness: 2px;
+	color: var(--muted);
+}

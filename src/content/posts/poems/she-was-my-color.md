@@ -3,6 +3,7 @@ title: She was my color!
 date: 2026-06-22
 description: 'She was my color!'
 image: './assets/images/rose.jpg'
+imageAlt: "Watercolour of a single red rose, its colour bleeding into the paper"
 tags: ['poems']
 kind: poem
 ---

@@ -1,0 +1,29 @@
+---
+import type { MarkdownHeading } from "astro";
+
+// A long article's headings, folded away until asked for. Short pieces
+// don't need one.
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const ENOUGH = 4;
+const headings = Astro.props.headings.filter(
+	(h) => h.depth === 2 || h.depth === 3,
+);
+---
+
+{
+	headings.length >= ENOUGH && (
+		<details class="contents" data-pagefind-ignore>
+			<summary>Contents</summary>
+			<ul>
+				{headings.map((h) => (
+					<li class={`depth-${h.depth}`}>
+						<a href={`#${h.slug}`}>{h.text}</a>
+					</li>
+				))}
+			</ul>
+		</details>
+	)
+}

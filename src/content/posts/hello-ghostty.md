@@ -4,6 +4,7 @@ date: 2025-01-24
 description: "Explained the terminal emulator Ghostty that I use."
 tags: [terminal_emulator, terminal]
 image: "./assets/images/ghostty_blog_cover.png"
+imageAlt: "The Ghostty ghost drawn in ASCII characters in a dark terminal window"
 kind: article
 ---
 

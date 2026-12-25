@@ -56,7 +56,7 @@
 			label: "What the cover shows",
 			widget: "string",
 			...optional,
-			hint: "Alt text, used when the cover is the image shown in link previews.",
+			hint: "Alt text, for people who can't see the cover. It's shown on the post, in lists and in link previews.",
 		},
 	];
 	const updated = { name: "updated", label: "Updated", widget: "datetime", type: "date", ...optional };

@@ -2,6 +2,7 @@
 import PlacesMap, { type Pin } from "@/components/PlacesMap.astro";
 import Base from "@/layouts/Base.astro";
 import { getTrips, tripDates, tripUrl } from "@/lib/content";
+import "@/styles/travel.css";
 
 const trips = await getTrips();
 const pins: Pin[] = trips.flatMap((trip) =>
