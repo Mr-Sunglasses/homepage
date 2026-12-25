@@ -1,9 +1,11 @@
 ---
 import { render } from "astro:content";
 import Confidence from "@/components/Confidence.astro";
+import NoteSource from "@/components/NoteSource.astro";
 import { domainOf, isoDate, type Note, noteUrl } from "@/lib/content";
 
-// One note in full. Notes with `link` lead with the thing being commented on.
+// One note in full. A note's own title comes first, then what it's about;
+// an untitled note with a `link` leads with the thing being commented on.
 interface Props {
 	note: Note;
 	headingLevel?: 1 | 2;
@@ -22,13 +24,18 @@ const Heading = headingLevel === 1 ? "h1" : "h2";
 		{note.isDraft && <span class="draft-mark">draft</span>}
 	</p>
 	{
-		link ? (
-			<Heading>
-				<span aria-hidden="true">↗</span> <a class="u-bookmark-of" href={link}>{linkTitle ?? title ?? domainOf(link)}</a>
-				{(linkTitle ?? title) && <span class="meta"> ({domainOf(link)})</span>}
-			</Heading>
+		title ? (
+			<>
+				<Heading class="p-name">{title}</Heading>
+				<NoteSource note={note} />
+			</>
 		) : (
-			title && <Heading class="p-name">{title}</Heading>
+			link && (
+				<Heading>
+					<span aria-hidden="true">↗</span> <a class="u-bookmark-of" href={link}>{linkTitle ?? domainOf(link)}</a>
+					{linkTitle && <span class="meta"> ({domainOf(link)})</span>}
+				</Heading>
+			)
 		)
 	}
 	<div class="e-content">

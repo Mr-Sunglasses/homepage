@@ -1,5 +1,7 @@
 ---
 import KindFilter from "@/components/KindFilter.astro";
+import PoemCards from "@/components/PoemCards.astro";
+import PostLead from "@/components/PostLead.astro";
 import Section from "@/components/Section.astro";
 import Base from "@/layouts/Base.astro";
 import { getPosts, type Kind, kinds, postItem } from "@/lib/content";
@@ -23,9 +25,12 @@ const counts = Object.fromEntries(
 				title={kinds[kind].label}
 				href={`/writing/${kinds[kind].slug}/`}
 				more={`all ${posts.length} ${kinds[kind].label.toLowerCase()}`}
-				items={posts.slice(0, LATEST).map(postItem)}
-				empty=""
-			/>
+				kind={kind === "poem" ? "poem" : "article"}
+				items={kind === "article" ? posts.slice(1, LATEST).map(postItem) : kind === "poem" ? undefined : posts.slice(0, LATEST).map(postItem)}
+			>
+				{kind === "article" && <PostLead slot="lead" post={posts[0]} />}
+				{kind === "poem" && <PoemCards poems={posts.slice(0, LATEST)} />}
+			</Section>
 		))
 	}
 </Base>

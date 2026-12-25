@@ -1,5 +1,7 @@
 ---
-import { elsewhere, nav, site } from "@/config";
+import { elsewhere, site } from "@/config";
+import { kindOfPath } from "@/lib/kinds.mjs";
+import { navItems } from "@/lib/nav";
 import { CARD, cardAlt, cardPath } from "@/lib/og.mjs";
 import "@/styles/global.css";
 
@@ -53,6 +55,7 @@ const {
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const nav = await navItems();
 
 // What's shown when the page is shared.
 const card = cardPath(path);
@@ -197,7 +200,7 @@ const csp = [
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<slot name="head" />
 	</head>
-	<body>
+	<body data-kind={kindOfPath(path)}>
 		<a class="skip" href="#main">Skip to content</a>
 		<header class="site-header" data-pagefind-ignore>
 			<a class="site-name" href="/">{site.title} <span aria-hidden="true">🐈</span></a>

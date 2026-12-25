@@ -70,9 +70,10 @@ export async function noteFeedItem(note: Note): Promise<RSSFeedItem> {
 		? `<p>↗ <a href="${note.data.link}">${note.data.linkTitle ?? note.data.link}</a></p>`
 		: "";
 	return {
-		title: note.data.link
-			? `↗ ${note.data.linkTitle ?? noteLabel(note)}`
-			: noteLabel(note),
+		title:
+			note.data.link && !note.data.title
+				? `↗ ${note.data.linkTitle ?? noteLabel(note)}`
+				: noteLabel(note),
 		pubDate: note.data.date,
 		link: noteUrl(note),
 		categories: note.data.tags,

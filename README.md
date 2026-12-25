@@ -67,6 +67,18 @@ Three guards keep drafts private:
   public page with JavaScript, and runs entirely in the browser. The index
   exists after `pnpm build`; try it with `pnpm preview`.
 
+## Kinds of content
+
+Each kind has its own shape and one accent colour, so they can be told apart
+at a glance: notes have a line down the side and open with my own title,
+articles lead with a cover, poems are set in serif by their opening lines,
+TILs look like a prompt, links start with the site they go to, positions are
+boxed claims. The colours and shapes are in "Kinds" at the end of
+`src/styles/global.css`; `src/lib/kinds.mjs` says which kind a page is.
+
+A section with nothing in it (Positions, Travel) isn't in the navigation or
+on the homepage. It appears by itself with its first published entry.
+
 ## Admin panel
 
 A [Sveltia CMS](https://sveltiacms.app) editor at `/admin/`. It's the only page

@@ -1,0 +1,23 @@
+---
+import { domainOf, isoDate, type Link, linkUrl } from "@/lib/content";
+import { excerpt } from "@/lib/og.mjs";
+
+// A link on the homepage: where it goes, and why it's worth reading.
+interface Props {
+	link: Link;
+}
+
+const { link } = Astro.props;
+const { title, url, date, via } = link.data;
+const why = excerpt(link.body, 160);
+---
+
+<li class="link-card">
+	<span class="link-domain">{domainOf(url)}</span>
+	<a class="block-title" href={url}>{title} <span aria-hidden="true">↗</span></a>
+	{link.isDraft && <span class="draft-mark">draft</span>}
+	{why && <p>{why}</p>}
+	<p class="meta">
+		<a href={linkUrl(link)}><time datetime={isoDate(date)}>{isoDate(date)}</time></a>{via && <> · via {via}</>}
+	</p>
+</li>

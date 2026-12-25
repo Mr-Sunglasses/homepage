@@ -1,0 +1,39 @@
+---
+import { isoDate, type Post, postUrl } from "@/lib/content";
+import { openingLines } from "@/lib/kinds.mjs";
+
+// Poems, each by its opening lines.
+interface Props {
+	poems: Post[];
+}
+
+const { poems } = Astro.props;
+// Many descriptions only repeat the title.
+const says = ({ data }: Post) =>
+	data.description && data.description !== data.title ? data.description : "";
+---
+
+<ul class="poems">
+	{
+		poems.map((poem) => (
+			<li>
+				<a class="block-title" href={postUrl(poem)}>
+					{poem.data.title}
+				</a>
+				{poem.isDraft && <span class="draft-mark">draft</span>}
+				<p class="verse">
+					{openingLines(poem.body).map((line: string, i: number) => (
+						<>
+							{i > 0 && <br />}
+							{line}
+						</>
+					))}
+				</p>
+				{says(poem) && <p class="poem-about">{says(poem)}</p>}
+				<time class="meta" datetime={isoDate(poem.data.date)}>
+					{isoDate(poem.data.date)}
+				</time>
+			</li>
+		))
+	}
+</ul>

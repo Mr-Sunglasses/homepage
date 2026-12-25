@@ -2,7 +2,12 @@
 import { Picture } from "astro:assets";
 import { render } from "astro:content";
 import avatar from "@/assets/avatar.jpg";
+import Confidence from "@/components/Confidence.astro";
 import HubDetail from "@/components/HubDetail.astro";
+import LinkCard from "@/components/LinkCard.astro";
+import NoteCard from "@/components/NoteCard.astro";
+import PoemCards from "@/components/PoemCards.astro";
+import PostLead from "@/components/PostLead.astro";
 import Section from "@/components/Section.astro";
 import { site } from "@/config";
 import Base from "@/layouts/Base.astro";
@@ -16,9 +21,7 @@ import {
 	getTopics,
 	getTrips,
 	isoDate,
-	linkItem,
-	noteItem,
-	positionItem,
+	positionUrl,
 	postItem,
 	tilItem,
 	topicUrl,
@@ -26,8 +29,9 @@ import {
 } from "@/lib/content";
 import { hubSections } from "@/lib/hub";
 
-// Each block shows a fixed number of rows, so the homepage stays the same
+// Each block shows a fixed number of entries, so the homepage stays the same
 // length however much is published. Full lists are on the section pages.
+// Each kind has its own design, and a kind with nothing in it isn't shown.
 const LATEST = 5;
 const LATEST_SHORT = 3;
 const [posts, notes, links, pages, trips, tils, positions, topics] =
@@ -41,6 +45,8 @@ const [posts, notes, links, pages, trips, tils, positions, topics] =
 		getPositions(),
 		getTopics(),
 	]);
+const writing = posts.filter((post) => post.data.kind !== "poem");
+const poems = posts.filter((post) => post.data.kind === "poem");
 // An empty Now page (just started) isn't shown.
 const now = pages.find((page) => page.id === "now" && page.body?.trim());
 const Now = now ? (await render(now)).Content : null;
@@ -86,6 +92,102 @@ const hub = await hubSections(
 		)
 	}
 
+	{
+		now && Now && (
+			<section>
+				<div class="section-head">
+					<h2>
+						<a href="/now/">Now</a>
+						{now.isDraft && <span class="draft-mark">draft</span>}
+					</h2>
+					{now.data.updated && <span class="meta">updated {isoDate(now.data.updated)}</span>}
+				</div>
+				<Now />
+			</section>
+		)
+	}
+
+	{
+		notes.length > 0 && (
+			<Section title="Notes" href="/notes/" more="all notes" kind="note">
+				<ul class="cards">
+					{notes.slice(0, LATEST_SHORT).map((note) => (
+						<NoteCard note={note} />
+					))}
+				</ul>
+			</Section>
+		)
+	}
+
+	{
+		positions.length > 0 && (
+			<Section title="Positions" href="/positions/" more="all positions" kind="position">
+				<ul class="cards">
+					{positions.slice(0, LATEST_SHORT).map((p) => (
+						<li class="position-card">
+							<a class="block-title" href={positionUrl(p)}>
+								{p.data.title}
+							</a>
+							<Confidence level={p.data.confidence} />
+							{p.isDraft && <span class="draft-mark">draft</span>}
+							<p>{p.data.summary}</p>
+						</li>
+					))}
+				</ul>
+			</Section>
+		)
+	}
+
+	{
+		writing.length > 0 && (
+			<Section
+				title="Writing"
+				href="/writing/"
+				more="all writing"
+				kind="article"
+				items={writing.slice(1, LATEST).map(postItem)}
+			>
+				<PostLead slot="lead" post={writing[0]} />
+			</Section>
+		)
+	}
+
+	{
+		poems.length > 0 && (
+			<Section title="Poems" href="/writing/poems/" more="all poems" kind="poem">
+				<PoemCards poems={poems.slice(0, LATEST_SHORT)} />
+			</Section>
+		)
+	}
+
+	{
+		tils.length > 0 && (
+			<Section title="TILs" href="/tils/" more="all TILs" kind="til" items={tils.slice(0, LATEST).map(tilItem)} />
+		)
+	}
+
+	{
+		links.length > 0 && (
+			<Section title="Links" href="/links/" more="all links" kind="link">
+				<ul class="cards">
+					{links.slice(0, LATEST_SHORT).map((link) => (
+						<LinkCard link={link} />
+					))}
+				</ul>
+			</Section>
+		)
+	}
+
+	{
+		trips.length > 0 && (
+			<Section title="Travel" href="/travel/" more="all trips" kind="trip" items={trips.slice(0, LATEST_SHORT).map(tripItem)}>
+				<p class="meta">
+					<a href="/photos/">all photos</a> · <a href="/travel/map/">map</a>
+				</p>
+			</Section>
+		)
+	}
+
 	<section class="block">
 		<div class="section-head">
 			<h2><a href="/about/">More about me</a></h2>
@@ -102,91 +204,4 @@ const hub = await hubSections(
 			}
 		</ul>
 	</section>
-
-	{
-		now && Now && (
-			<section>
-				<div class="section-head">
-					<h2>
-						<a href="/now/">Now</a>
-						{now.isDraft && <span class="draft-mark">draft</span>}
-					</h2>
-					{now.data.updated && <span class="meta">updated {isoDate(now.data.updated)}</span>}
-				</div>
-				<Now />
-			</section>
-		)
-	}
-
-	<Section
-		title="Notes"
-		href="/notes/"
-		more="all notes"
-		items={notes.slice(0, LATEST).map(noteItem)}
-		empty="No notes yet."
-	/>
-
-	<Section
-		title="Writing"
-		href="/writing/"
-		more="all writing"
-		items={posts
-			.filter((post) => post.data.kind !== "poem")
-			.slice(0, LATEST)
-			.map(postItem)}
-		empty="Nothing published yet."
-	/>
-
-	<Section
-		title="Poems"
-		href="/writing/poems/"
-		more="all poems"
-		items={posts
-			.filter((post) => post.data.kind === "poem")
-			.slice(0, LATEST_SHORT)
-			.map(postItem)}
-		empty="No poems yet."
-	/>
-
-	{
-		positions.length > 0 && (
-			<Section
-				title="Positions"
-				href="/positions/"
-				more="all positions"
-				items={positions.slice(0, LATEST_SHORT).map(positionItem)}
-				empty=""
-			/>
-		)
-	}
-
-	<Section
-		title="TILs"
-		href="/tils/"
-		more="all TILs"
-		items={tils.slice(0, LATEST).map(tilItem)}
-		empty="No TILs yet."
-	/>
-
-	<Section
-		title="Travel"
-		href="/travel/"
-		more="all trips"
-		items={trips.slice(0, LATEST_SHORT).map(tripItem)}
-		empty="Trips and photos are on their way."
-	>
-		{trips.length > 0 && (
-			<p class="meta">
-				<a href="/photos/">all photos</a> · <a href="/travel/map/">map</a>
-			</p>
-		)}
-	</Section>
-
-	<Section
-		title="Links"
-		href="/links/"
-		more="all links"
-		items={links.slice(0, LATEST).map(linkItem)}
-		empty="No links yet."
-	/>
 </Base>

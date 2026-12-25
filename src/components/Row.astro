@@ -11,10 +11,11 @@ const MAX_TAGS = 3;
 const { item, showSection = false, showTags = true } = Astro.props;
 const tags = showTags ? item.tags : [];
 const meta = [
-	showSection ? item.label : null,
 	...tags.slice(0, MAX_TAGS),
 	tags.length > MAX_TAGS ? `+${tags.length - MAX_TAGS}` : null,
 ].filter(Boolean);
+// Thoughts are writing, in the same colour as articles.
+const kindOf = ({ label }: Item) => (label === "thought" ? "article" : label);
 ---
 
 <li class="row">
@@ -25,6 +26,11 @@ const meta = [
 			{item.detail && <span class="detail">{item.detail}</span>}
 			{item.isDraft && <span class="draft-mark">draft</span>}
 		</span>
-		{meta.length > 0 && <span class="tags">{meta.join(" · ")}</span>}
+		{(showSection || meta.length > 0) && (
+			<span class="tags">
+				{showSection && <span class="kind" data-kind={kindOf(item)}>{item.label}</span>}
+				{meta.join(" · ")}
+			</span>
+		)}
 	</div>
 </li>

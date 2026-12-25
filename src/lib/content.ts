@@ -228,7 +228,7 @@ export type Item = {
 		| "talk"
 		| "book";
 	detail?: string;
-	// A note about something elsewhere: shown with ↗ (hidden from screen
+	// An untitled note about something elsewhere: shown with ↗ (hidden from screen
 	// readers, which would read "north east arrow").
 	bookmark?: boolean;
 	tags: string[];
@@ -247,10 +247,13 @@ export const postItem = (post: Post): Item => ({
 
 export const noteItem = (note: Note): Item => ({
 	date: note.data.date,
-	title: note.data.link
-		? (note.data.linkTitle ?? note.data.title ?? domainOf(note.data.link))
-		: noteLabel(note),
-	bookmark: Boolean(note.data.link),
+	// Its own title first: a note is my take, not the page it's about.
+	title:
+		note.data.title ??
+		(note.data.link
+			? (note.data.linkTitle ?? domainOf(note.data.link))
+			: noteLabel(note)),
+	bookmark: Boolean(note.data.link) && !note.data.title,
 	href: noteUrl(note),
 	label: "note",
 	tags: note.data.tags,

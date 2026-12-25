@@ -1,6 +1,7 @@
 /* Bear Blog's default theme (as on karpathy.bearblog.dev): Verdana, one
-   720px column, and only its text and link colours. Everything else (lines,
-   quiet text, callouts) is made from those. */
+   720px column, and its text and link colours. Lines, quiet text and
+   callouts are made from those; the only other colours are the accents that
+   tell the kinds of content apart ("Kinds", at the end). */
 :root {
 	--bg: #fff;
 	--heading: #222;
@@ -769,4 +770,215 @@ a.wiki {
 	--pagefind-ui-tag: var(--soft);
 	--pagefind-ui-font: var(--sans);
 	--pagefind-ui-border-radius: 4px;
+}
+
+/* Kinds: each kind of content has one accent colour and its own shape, so
+   you can tell a note from an article or a TIL without reading the heading.
+   All at least 4.5:1 on the background, in both themes. */
+:root {
+	--article: var(--link);
+	--note-ink: #925400;
+	--poem: #b3245c;
+	--til: #1d7440;
+	--bookmark: #7446c4;
+	--position: #b03a12;
+	--trip: #0b7272;
+	--verse: Georgia, "Noto Serif", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--note-ink: #f0b866;
+		--poem: #f59ab8;
+		--til: #7fd6a0;
+		--bookmark: #c3a6f2;
+		--position: #ffa583;
+		--trip: #67d4c6;
+	}
+}
+[data-kind="article"] {
+	--kind: var(--article);
+}
+[data-kind="note"] {
+	--kind: var(--note-ink);
+}
+[data-kind="poem"] {
+	--kind: var(--poem);
+}
+[data-kind="til"] {
+	--kind: var(--til);
+}
+[data-kind="link"] {
+	--kind: var(--bookmark);
+}
+[data-kind="position"] {
+	--kind: var(--position);
+}
+[data-kind="trip"] {
+	--kind: var(--trip);
+}
+
+/* The accent, on a block's heading, a section's title and its nav link */
+.block[data-kind] .section-head {
+	border-bottom: 2px solid var(--kind);
+}
+.block[data-kind] .section-head h2 a {
+	color: var(--kind);
+	font-size: 1.1rem;
+}
+body[data-kind] h1 {
+	text-decoration: underline var(--kind) 3px;
+	text-underline-offset: 0.3em;
+	line-height: 1.5;
+}
+body[data-kind] .site-nav a[aria-current] {
+	box-shadow: 0 2px var(--kind);
+}
+/* On mixed lists (tags, archive) */
+.kind {
+	color: var(--kind, var(--heading));
+	font-weight: 700;
+	margin-right: 0.6em;
+}
+
+.cards {
+	list-style: none;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+.cards p {
+	margin: 0.25rem 0 0;
+}
+.cards .block-title {
+	margin-right: 0;
+}
+
+/* Notes: something said, with a line down the side like a margin note */
+.note-card {
+	border-left: 3px solid var(--kind);
+	padding: 0.1rem 0 0.1rem 1rem;
+}
+body[data-kind="note"] .note .e-content {
+	border-left: 3px solid var(--kind);
+	padding-left: 1rem;
+}
+.note .source {
+	margin: 0 0 1rem;
+}
+
+/* Positions: a claim, boxed */
+.position-card {
+	border: 1px solid var(--line);
+	border-top: 3px solid var(--kind);
+	padding: 0.6rem 0.9rem;
+}
+
+/* Articles: the newest with its cover, then plain dated rows */
+.post-lead {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 1.1rem;
+	align-items: start;
+	margin: 0.9rem 0 0.75rem;
+}
+.post-lead > div:only-child {
+	grid-column: 1 / -1;
+}
+.post-lead img {
+	display: block;
+	border-radius: 4px;
+}
+.post-lead .block-title {
+	font-size: 1.15rem;
+}
+.post-lead p {
+	margin: 0.3rem 0 0;
+}
+
+/* Poems: serif, by their opening lines */
+.poems {
+	list-style: none;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1.25rem 1.5rem;
+}
+.poems li {
+	font-family: var(--verse);
+}
+.poems .block-title {
+	font-family: inherit;
+	font-size: 1.15rem;
+}
+.poems p {
+	margin: 0.35rem 0;
+}
+.verse {
+	font-style: italic;
+}
+.poem-about {
+	font-size: 0.85rem;
+}
+.kind-poem .e-content {
+	font: 1.1rem/1.8 var(--verse);
+}
+/* A poem's lines are a code block only to keep their line breaks. */
+.kind-poem .astro-code {
+	border: 0;
+	padding: 0;
+	font: inherit;
+	background-color: transparent !important;
+}
+.kind-poem .astro-code code {
+	font: inherit;
+}
+@media (prefers-color-scheme: dark) {
+	.kind-poem .astro-code span {
+		background-color: transparent !important;
+	}
+}
+
+/* TILs: a line at a prompt, date at the end */
+[data-kind="til"] .row {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+[data-kind="til"] .row time {
+	order: 1;
+	font-size: 0.8rem;
+}
+[data-kind="til"] .row-title {
+	display: block;
+	font-family: var(--mono);
+	font-size: 0.95rem;
+	padding-left: 2ch;
+	text-indent: -2ch;
+}
+[data-kind="til"] .row-title::before {
+	content: "$ ";
+	content: "$ " / "";
+	color: var(--kind);
+	font-weight: 700;
+}
+[data-kind="til"] .tags {
+	padding-left: 2ch;
+	font-size: 0.8rem;
+}
+
+/* Links: where it goes comes first */
+.link-domain {
+	display: block;
+	font-family: var(--mono);
+	font-size: 0.85rem;
+	color: var(--kind);
+}
+
+@media (max-width: 34rem) {
+	.post-lead {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.post-lead img {
+		width: 100%;
+	}
 }

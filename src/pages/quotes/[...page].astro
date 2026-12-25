@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Pager from "@/components/Pager.astro";
 import Base from "@/layouts/Base.astro";
-import { getQuotes, type Quote, tagSlug } from "@/lib/content";
+import { getAllItems, getQuotes, type Quote, tagSlug } from "@/lib/content";
 
 // /quotes/, /quotes/2/, … newest first. Each quote has an anchor to link to.
 export const getStaticPaths = (async ({ paginate }) =>
@@ -15,6 +15,11 @@ const quotes = await Promise.all(
 		quote,
 		Content: (await render(quote)).Content,
 	})),
+);
+// Quotes aren't on tag pages, so a tag only quotes use has no page: link
+// only the tags that have one.
+const tagged = new Set(
+	(await getAllItems()).flatMap((item) => item.tags.map(tagSlug)),
 );
 ---
 
@@ -42,7 +47,7 @@ const quotes = await Promise.all(
 					)}
 					{" · "}
 					<a href={`#${quote.id}`}>link</a>
-					{quote.data.tags.map((tag) => (
+					{quote.data.tags.filter((tag) => tagged.has(tagSlug(tag))).map((tag) => (
 						<>
 							{" · "}
 							<a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>

@@ -4,32 +4,37 @@ import type { Item } from "@/lib/content";
 
 // A short block: heading, the latest few rows, and a link to the full list.
 // It never grows with the amount of content; the full list is paginated.
+// Without `items`, the slot is the list, in the kind's own design.
 interface Props {
 	title: string;
 	href: string;
 	more: string;
-	items: Item[];
-	empty: string;
+	items?: Item[];
+	empty?: string;
+	// Gives the block that kind's colour and style ("Kinds" in global.css).
+	kind?: string;
 }
 
-const { title, href, more, items, empty } = Astro.props;
+const { title, href, more, items, empty, kind } = Astro.props;
 ---
 
-<section class="block">
+<section class="block" data-kind={kind}>
 	<div class="section-head">
 		<h2><a href={href}>{title}</a></h2>
 		<a href={href}>{more} →</a>
 	</div>
+	<slot name="lead" />
 	{
-		items.length > 0 ? (
-			<ul class="rows">
-				{items.map((item) => (
-					<Row item={item} showTags={false} />
-				))}
-			</ul>
-		) : (
-			<p class="empty">{empty}</p>
-		)
+		items &&
+			(items.length > 0 ? (
+				<ul class="rows">
+					{items.map((item) => (
+						<Row item={item} showTags={false} />
+					))}
+				</ul>
+			) : (
+				<p class="empty">{empty}</p>
+			))
 	}
 	<slot />
 </section>

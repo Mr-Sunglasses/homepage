@@ -1,0 +1,19 @@
+---
+import { domainOf, type Note } from "@/lib/content";
+
+// What a note responds to: "On ↗ headline (site)".
+interface Props {
+	note: Note;
+}
+
+const { link, linkTitle } = Astro.props.note.data;
+---
+
+{
+	link && (
+		<p class="source">
+			On <span aria-hidden="true">↗</span> <a class="u-bookmark-of" href={link}>{linkTitle ?? domainOf(link)}</a>
+			{linkTitle && <span class="meta"> ({domainOf(link)})</span>}
+		</p>
+	)
+}

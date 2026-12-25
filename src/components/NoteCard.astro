@@ -1,0 +1,25 @@
+---
+import Confidence from "@/components/Confidence.astro";
+import NoteSource from "@/components/NoteSource.astro";
+import { isoDate, type Note, noteUrl } from "@/lib/content";
+import { excerpt } from "@/lib/og.mjs";
+
+// A note on the homepage: what I think, not only what it's about.
+interface Props {
+	note: Note;
+}
+
+const { note } = Astro.props;
+const { title, date, confidence } = note.data;
+---
+
+<li class="note-card">
+	{title && <a class="block-title" href={noteUrl(note)}>{title}</a>}
+	<NoteSource note={note} />
+	<p>{excerpt(note.body, 220)}</p>
+	<p class="meta">
+		<a href={noteUrl(note)}><time datetime={isoDate(date)}>{isoDate(date)}</time></a>
+		<Confidence level={confidence} />
+		{note.isDraft && <span class="draft-mark">draft</span>}
+	</p>
+</li>

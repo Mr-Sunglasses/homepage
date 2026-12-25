@@ -94,7 +94,7 @@ const kindLabel = kinds[kind].label;
 		{ label: title },
 	]}
 >
-	<article class="h-entry">
+	<article class={`h-entry kind-${kind}`}>
 		<h1 class="p-name">{title}</h1>
 		<p class="entry-meta">
 			<a class="u-url" href={postUrl(post)}><time class="dt-published" datetime={isoDate(date)}>{isoDate(date)}</time></a>

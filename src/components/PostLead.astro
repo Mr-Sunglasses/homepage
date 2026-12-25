@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import { isoDate, type Post, postUrl, readingMinutes } from "@/lib/content";
+
+// The newest article, with its cover and what it's about.
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const { title, date, description, image, imageAlt } = post.data;
+---
+
+<article class="post-lead">
+	{
+		image && (
+			<Image
+				src={image}
+				alt={imageAlt ?? `Cover image of “${title}”`}
+				width={920}
+				height={575}
+				fit="cover"
+				layout="none"
+				widths={[220, 440, 920]}
+				sizes="(max-width: 34rem) calc(100vw - 40px), 220px"
+			/>
+		)
+	}
+	<div>
+		<a class="block-title" href={postUrl(post)}>{title}</a>
+		{post.isDraft && <span class="draft-mark">draft</span>}
+		{description && <p>{description}</p>}
+		<p class="meta">
+			<time datetime={isoDate(date)}>{isoDate(date)}</time> · {readingMinutes(post.body)} min read
+		</p>
+	</div>
+</article>
