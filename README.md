@@ -76,8 +76,9 @@ TILs look like a prompt, links start with the site they go to, positions are
 boxed claims. The colours and shapes are in "Kinds" at the end of
 `src/styles/global.css`; `src/lib/kinds.mjs` says which kind a page is.
 
-A section with nothing in it (Positions, Travel) isn't in the navigation or
-on the homepage. It appears by itself with its first published entry.
+A section with nothing in it isn't on the homepage, and Travel isn't in the
+navigation either. Each appears by itself with its first published entry.
+Positions is always in the navigation.
 
 ## Admin panel
 

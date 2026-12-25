@@ -1,13 +1,10 @@
 import { nav } from "@/config";
-import { getPositions, getTrips } from "@/lib/content";
+import { getTrips } from "@/lib/content";
 
-// The navigation, without sections that have nothing in them yet: they'd
-// lead to an empty page. Each appears by itself with its first entry.
+// The navigation, without Travel until there's a trip: it would lead to an
+// empty page. It appears by itself with the first one. Positions is always
+// there, even while it's empty.
 export async function navItems() {
-	const [positions, trips] = await Promise.all([getPositions(), getTrips()]);
-	const empty = new Set([
-		positions.length === 0 && "/positions/",
-		trips.length === 0 && "/travel/",
-	]);
-	return nav.filter((item) => !empty.has(item.href));
+	const trips = await getTrips();
+	return nav.filter((item) => item.href !== "/travel/" || trips.length > 0);
 }
