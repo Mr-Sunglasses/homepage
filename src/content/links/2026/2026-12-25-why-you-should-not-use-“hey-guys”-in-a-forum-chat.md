@@ -8,4 +8,4 @@ tags:
   - Community
 ---
 
-Stop using “hey guys”, instead use gender neutral salutation!
+Stop using “hey guys”, instead use a gender-neutral salutation!
