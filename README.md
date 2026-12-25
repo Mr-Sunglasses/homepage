@@ -93,6 +93,11 @@ that uses JavaScript, and it edits the same Markdown files.
   (Contents: read and write). Every save is a commit that deploys, so drafts
   aren't offered there: notes, links, captions and pages only.
 
+Articles, notes and positions have different forms, each asking its main
+question first: a note only needs its text; an article needs a title and what
+the reader gets; a position needs a claim, how sure I am, the reasons, and
+what would change my mind.
+
 Posts open in raw Markdown, because the rich text editor rewrites Markdown
 and doesn't know the `:::note` callouts.
 

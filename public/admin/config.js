@@ -21,16 +21,16 @@
 		...optional,
 		hint: "Comma-separated, e.g. selfhosting, linux",
 	};
-	const date = { name: "date", label: "Date", widget: "datetime", type: "date" };
+	const date = { name: "date", label: "Date", widget: "datetime", type: "date", default: "{{now}}" };
 	const confidence = {
 		name: "confidence",
 		label: "How sure am I?",
 		widget: "select",
 		...optional,
 		options: [
-			{ label: "Early idea", value: "idea" },
-			{ label: "Developing", value: "developing" },
-			{ label: "Settled", value: "settled" },
+			{ label: "Early idea: thinking out loud", value: "idea" },
+			{ label: "Developing: considered, still working it out", value: "developing" },
+			{ label: "Settled: held and tested for a while", value: "settled" },
 		],
 	};
 	const markdownBody = (modes) => ({
@@ -44,18 +44,12 @@
 		default: { field: "date", direction: "descending" },
 	};
 
-	// Posts use raw Markdown by default: the rich text editor rewrites
-	// Markdown and doesn't know the :::note / ::github directives.
-	const postFields = (kinds) => [
-		{ name: "title", label: "Title", widget: "string" },
-		date,
-		{ name: "updated", label: "Updated", widget: "datetime", type: "date", ...optional },
-		{ name: "description", label: "Description", widget: "text", ...optional },
-		kinds.length > 1
-			? { name: "kind", label: "Kind", widget: "select", options: kinds, default: kinds[0].value }
-			: { name: "kind", widget: "hidden", default: kinds[0].value },
-		tags,
-		confidence,
+	// Articles, notes and positions are different kinds of thinking, so each
+	// form asks its own questions, the most important one first:
+	//   article   a finished piece for a stranger: title, promise, text
+	//   note      a quick thought: just the text, everything else optional
+	//   position  a claim: what I believe, how sure, why, what would change it
+	const cover = [
 		{ name: "image", label: "Cover image", widget: "image", ...optional },
 		{
 			name: "imageAlt",
@@ -64,21 +58,71 @@
 			...optional,
 			hint: "Alt text, used when the cover is the image shown in link previews.",
 		},
+	];
+	const updated = { name: "updated", label: "Updated", widget: "datetime", type: "date", ...optional };
+
+	// Posts use raw Markdown by default: the rich text editor rewrites
+	// Markdown and doesn't know the :::note / ::github directives.
+	const articleFields = [
+		{
+			name: "title",
+			label: "Title",
+			widget: "string",
+			hint: "What it's about, clear to someone who doesn't know you.",
+		},
+		{
+			name: "description",
+			label: "What the reader gets",
+			widget: "text",
+			maxlength: 160,
+			hint: "One sentence. It's shown on the homepage, in search results and in link previews.",
+		},
+		{
+			name: "kind",
+			label: "Kind",
+			widget: "select",
+			options: [
+				{ label: "Article: explains or teaches something", value: "article" },
+				{ label: "Thought: a longer personal reflection", value: "thought" },
+			],
+			default: "article",
+		},
+		{
+			...markdownBody(["raw", "rich_text"]),
+			label: "The piece",
+			hint: "Say why it matters first, then use ## headings so people can skim.",
+		},
+		...cover,
+		tags,
+		date,
+		{ ...updated, hint: "Only when you change what it says, not for typos." },
+		{ ...confidence, hint: "Mostly for thoughts. Leave empty for a how-to." },
+		fediverse,
+	];
+
+	const poemFields = [
+		{ name: "title", label: "Title", widget: "string" },
+		date,
+		updated,
+		{ name: "description", label: "Description", widget: "text", ...optional },
+		{ name: "kind", widget: "hidden", default: "poem" },
+		tags,
+		confidence,
+		...cover,
 		fediverse,
 		markdownBody(["raw", "rich_text"]),
 	];
 
 	const articles = (folder) => ({
 		folder,
+		icon: "article",
+		description: "A **finished piece** for people who don't know you: it explains, teaches or tells a story. Takes hours or days.",
 		path: "{{slug}}",
 		media_folder: "assets/images",
 		public_folder: "./assets/images",
 		sortable_fields: newestFirst,
 		summary: "{{title}} · {{date | date('YYYY-MM-DD')}}",
-		fields: postFields([
-			{ label: "Article", value: "article" },
-			{ label: "Thought", value: "thought" },
-		]),
+		fields: articleFields,
 	});
 
 	const poems = (folder) => ({
@@ -88,7 +132,7 @@
 		public_folder: "./assets/images",
 		sortable_fields: newestFirst,
 		summary: "{{title}} · {{date | date('YYYY-MM-DD')}}",
-		fields: postFields([{ label: "Poem", value: "poem" }]),
+		fields: poemFields,
 	});
 
 	// notes/<year>/<date>-<slug>.md, as the site and `pnpm new` expect.
@@ -97,32 +141,52 @@
 
 	const notes = (folder) => ({
 		folder,
+		icon: "sticky_note_2",
+		description: "A **quick thought**, dated and never polished. Takes minutes. Only the text is needed.",
 		path: byYear,
 		slug: "{{fields.title | default('note')}}",
 		...uploads,
 		sortable_fields: newestFirst,
 		summary: "{{date | date('YYYY-MM-DD')}} · {{title}}{{link}}",
 		fields: [
-			date,
-			{ name: "title", label: "Title", widget: "string", ...optional },
+			{
+				...markdownBody(),
+				label: "What's on my mind",
+				minimal: true,
+				hint: "A few sentences, no introduction. Growing past five paragraphs? Make it an article.",
+			},
 			{
 				name: "link",
-				label: "Link",
-				hint: "If this note is about something you read.",
+				label: "Is it about something I read? Its link",
 				widget: "string",
 				...optional,
 				pattern: ["^https?://", "Paste a full URL."],
 			},
-			{ name: "linkTitle", label: "Link title", widget: "string", ...optional },
+			{
+				name: "linkTitle",
+				label: "Its headline",
+				hint: "Only with a link: the article's own title.",
+				widget: "string",
+				...optional,
+			},
+			{
+				name: "title",
+				label: "My title",
+				hint: "What I think, not the article's headline. Fine to leave empty.",
+				widget: "string",
+				...optional,
+			},
 			tags,
 			confidence,
+			date,
 			fediverse,
-			markdownBody(),
 		],
 	});
 
 	const links = (folder) => ({
 		folder,
+		icon: "link",
+		description: "**Someone else's work** worth reading, with a line on why. More to say about it? Make it a note.",
 		path: byYear,
 		slug: "{{title}}",
 		...uploads,
@@ -169,6 +233,17 @@
 	});
 	const plain = (folder, extra) => ({ folder, path: "{{slug}}", ...uploads, ...extra });
 
+	// A titled link, here or elsewhere.
+	const linkFields = (label) => [
+		{ name: "title", label, widget: "string" },
+		{
+			name: "url",
+			label: "Link",
+			widget: "string",
+			pattern: ["^(https?://|/)", "A full URL, or a path on this site starting with /."],
+		},
+	];
+
 	// Positions are living pages: update `updated` and add a history line
 	// whenever the view changes.
 	const positions = (folder) =>
@@ -176,41 +251,42 @@
 			slug: "{{title}}",
 			sortable_fields: byTitle(),
 			summary: "{{title}} · {{confidence}} · {{updated | date('YYYY-MM-DD')}}",
+			icon: "gavel",
+			description: "**What I believe**, kept current: one page per belief. When my view changes, edit the page and add a line to its history; don't write a new one.",
 			fields: [
-				{ name: "title", label: "Title", widget: "string" },
+				{
+					name: "title",
+					label: "What I believe",
+					widget: "string",
+					hint: "A claim someone could disagree with: “Governments shouldn't ban messaging apps”, not “Telegram”.",
+				},
+				{
+					name: "summary",
+					label: "My view, in a sentence or two",
+					widget: "text",
+					maxlength: 280,
+					hint: "If someone reads only this, what should they know?",
+				},
+				{ ...confidence, required: true, default: "developing" },
+				{
+					...markdownBody(["raw", "rich_text"]),
+					label: "Why I believe it",
+					default: "## Why I think so\n\n\n\n## The best case against it\n\n",
+					hint: "Reasons and sources, then the strongest argument from the other side.",
+				},
+				{
+					name: "changeMind",
+					label: "What would change my mind",
+					widget: "text",
+					hint: "A fact or event. If nothing could, it isn't a position yet.",
+				},
 				{
 					name: "source",
 					label: "In response to",
 					hint: "The article or news this is your position on, if any.",
 					widget: "object",
 					...optional,
-					fields: [
-						{ name: "title", label: "Its title", widget: "string" },
-						{
-							name: "url",
-							label: "Link",
-							widget: "string",
-							pattern: ["^(https?://|/)", "A full URL, or a path on this site starting with /."],
-						},
-					],
-				},
-				{ name: "summary", label: "My view, in a sentence or two", widget: "text" },
-				{ ...confidence, required: true, default: "developing" },
-				{ name: "updated", label: "Last changed", widget: "datetime", type: "date" },
-				{ name: "reviewed", label: "Last reviewed", widget: "datetime", type: "date", ...optional },
-				{ name: "changeMind", label: "What would change my mind", widget: "text", ...optional },
-				tags,
-				{
-					name: "history",
-					label: "How this view has changed",
-					hint: "Newest first.",
-					widget: "list",
-					...optional,
-					summary: "{{date | date('YYYY-MM-DD')}}: {{change}}",
-					fields: [
-						{ name: "date", label: "Date", widget: "datetime", type: "date" },
-						{ name: "change", label: "What changed and why", widget: "text" },
-					],
+					fields: linkFields("Its title"),
 				},
 				{
 					name: "links",
@@ -220,18 +296,33 @@
 					...optional,
 					summary: "{{title}}",
 					fields: [
-						{ name: "title", label: "Title", widget: "string" },
-						{
-							name: "url",
-							label: "Link",
-							widget: "string",
-							pattern: ["^(https?://|/)", "A full URL, or a path on this site starting with /."],
-						},
+						...linkFields("Title"),
 						{ name: "note", label: "Why it's worth reading", widget: "string", ...optional },
 					],
 				},
+				tags,
+				{ name: "updated", label: "My view last changed", widget: "datetime", type: "date", default: "{{now}}" },
+				{
+					name: "reviewed",
+					label: "Last reviewed",
+					widget: "datetime",
+					type: "date",
+					...optional,
+					hint: "Read it again and still agree? Set today's date.",
+				},
+				{
+					name: "history",
+					label: "How this view has changed",
+					hint: "Newest first. Add a line whenever you change what you believe.",
+					widget: "list",
+					...optional,
+					summary: "{{date | date('YYYY-MM-DD')}}: {{change}}",
+					fields: [
+						{ name: "date", label: "Date", widget: "datetime", type: "date", default: "{{now}}" },
+						{ name: "change", label: "What changed and why", widget: "text" },
+					],
+				},
 				fediverse,
-				{ ...markdownBody(["raw", "rich_text"]), label: "Reasoning and sources" },
 			],
 		});
 

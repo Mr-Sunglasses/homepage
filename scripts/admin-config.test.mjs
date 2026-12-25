@@ -44,3 +44,24 @@ test("drafts are only offered locally", () => {
 test("GitHub sign-in asks for public repos only", () => {
 	assert.equal(configFor("kanishkk.xyz").backend.auth_scope, "public_repo");
 });
+
+test("articles, notes and positions ask different questions first", () => {
+	// Copied: arrays made in the config's own context never equal ours.
+	const form = (name) => [
+		...configFor("kanishkk.xyz").collections.find((c) => c.name === name)
+			.fields,
+	];
+	const required = (name) =>
+		form(name)
+			.filter((f) => f.required !== false)
+			.map((f) => f.name);
+	assert.deepEqual(required("notes"), ["body", "date"]);
+	assert.deepEqual(required("articles").slice(0, 2), ["title", "description"]);
+	assert.deepEqual(required("positions").slice(0, 5), [
+		"title",
+		"summary",
+		"confidence",
+		"body",
+		"changeMind",
+	]);
+});
