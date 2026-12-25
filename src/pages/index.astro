@@ -32,6 +32,8 @@ import { hubSections } from "@/lib/hub";
 // Each block shows a fixed number of entries, so the homepage stays the same
 // length however much is published. Full lists are on the section pages.
 // Each kind has its own design, and a kind with nothing in it isn't shown.
+// The order is deliberate: writing, TILs, notes, links, poems, then the rest
+// and more about me.
 const LATEST = 5;
 const LATEST_SHORT = 3;
 const [posts, notes, links, pages, trips, tils, positions, topics] =
@@ -93,17 +95,17 @@ const hub = await hubSections(
 	}
 
 	{
-		now && Now && (
-			<section>
-				<div class="section-head">
-					<h2>
-						<a href="/now/">Now</a>
-						{now.isDraft && <span class="draft-mark">draft</span>}
-					</h2>
-					{now.data.updated && <span class="meta">updated {isoDate(now.data.updated)}</span>}
-				</div>
-				<Now />
-			</section>
+		writing.length > 0 && (
+			<Section title="Writing" href="/writing/" more="all writing" kind="article">
+				<PostLead post={writing[0]} />
+				<PostList posts={writing.slice(1, LATEST)} />
+			</Section>
+		)
+	}
+
+	{
+		tils.length > 0 && (
+			<Section title="TILs" href="/tils/" more="all TILs" kind="til" items={tils.slice(0, LATEST).map(tilItem)} />
 		)
 	}
 
@@ -115,6 +117,26 @@ const hub = await hubSections(
 						<NoteCard note={note} />
 					))}
 				</ul>
+			</Section>
+		)
+	}
+
+	{
+		links.length > 0 && (
+			<Section title="Links" href="/links/" more="all links" kind="link">
+				<ul class="cards">
+					{links.slice(0, LATEST_SHORT).map((link) => (
+						<LinkCard link={link} />
+					))}
+				</ul>
+			</Section>
+		)
+	}
+
+	{
+		poems.length > 0 && (
+			<Section title="Poems" href="/writing/poems/" more="all poems" kind="poem">
+				<PoemCards poems={poems.slice(0, LATEST_SHORT)} />
 			</Section>
 		)
 	}
@@ -139,47 +161,27 @@ const hub = await hubSections(
 	}
 
 	{
-		writing.length > 0 && (
-			<Section title="Writing" href="/writing/" more="all writing" kind="article">
-				<PostLead post={writing[0]} />
-				<PostList posts={writing.slice(1, LATEST)} />
-			</Section>
-		)
-	}
-
-	{
-		poems.length > 0 && (
-			<Section title="Poems" href="/writing/poems/" more="all poems" kind="poem">
-				<PoemCards poems={poems.slice(0, LATEST_SHORT)} />
-			</Section>
-		)
-	}
-
-	{
-		tils.length > 0 && (
-			<Section title="TILs" href="/tils/" more="all TILs" kind="til" items={tils.slice(0, LATEST).map(tilItem)} />
-		)
-	}
-
-	{
-		links.length > 0 && (
-			<Section title="Links" href="/links/" more="all links" kind="link">
-				<ul class="cards">
-					{links.slice(0, LATEST_SHORT).map((link) => (
-						<LinkCard link={link} />
-					))}
-				</ul>
-			</Section>
-		)
-	}
-
-	{
 		trips.length > 0 && (
 			<Section title="Travel" href="/travel/" more="all trips" kind="trip" items={trips.slice(0, LATEST_SHORT).map(tripItem)}>
 				<p class="meta">
 					<a href="/photos/">all photos</a> · <a href="/travel/map/">map</a>
 				</p>
 			</Section>
+		)
+	}
+
+	{
+		now && Now && (
+			<section>
+				<div class="section-head">
+					<h2>
+						<a href="/now/">Now</a>
+						{now.isDraft && <span class="draft-mark">draft</span>}
+					</h2>
+					{now.data.updated && <span class="meta">updated {isoDate(now.data.updated)}</span>}
+				</div>
+				<Now />
+			</section>
 		)
 	}
 

@@ -26,8 +26,8 @@ export const site = {
 export const nav = [
 	{ label: "Home", href: "/" },
 	{ label: "Writing", href: "/writing/" },
-	{ label: "Notes", href: "/notes/" },
 	{ label: "TILs", href: "/tils/" },
+	{ label: "Notes", href: "/notes/" },
 	{ label: "Links", href: "/links/" },
 	{ label: "Positions", href: "/positions/" },
 	{ label: "Travel", href: "/travel/" },
