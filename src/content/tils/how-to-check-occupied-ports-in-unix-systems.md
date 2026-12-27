@@ -11,9 +11,7 @@ tags:
 
 If you want to check which TCP ports are occupied, this command is quite handy!
 
-\`\`\`
 
-lsof -i -P -n -sTCP:LISTEN
-\`\`\`
+`lsof -i -P -n -sTCP:LISTEN`
 
 I've also wrapped this command in a TUI-based CLI tool [portmole](https://github.com/Mr-Sunglasses/portmole) which helps you easily see which ports are in use and kill processes that are using those ports;
